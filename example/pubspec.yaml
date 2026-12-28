@@ -1,0 +1,15 @@
+name: sonar_flutter_plus_example
+description: A small app that shows how to analyze a Flutter project with Sonar Flutter Plus.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

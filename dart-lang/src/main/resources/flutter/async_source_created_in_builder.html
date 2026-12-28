@@ -1,0 +1,27 @@
+<p>A <code>build</code> method can run many times. When the <code>future</code> of a <code>FutureBuilder</code> or the <code>stream</code> of a <code>StreamBuilder</code> is created in the arguments, each rebuild starts the work again: requests are repeated and the loading state flickers.</p>
+<p>The rule reports a <code>future</code> or <code>stream</code> argument that is a call. It cannot see whether the called function returns a cached object; if it does, the issue can be accepted.</p>
+<h2>Noncompliant Code Example</h2>
+<pre>
+FutureBuilder(
+  future: api.fetch(), // Noncompliant
+  builder: _buildItems,
+)
+</pre>
+<h2>Compliant Solution</h2>
+<pre>
+late final Future&lt;List&lt;Item&gt;&gt; _items;
+
+@override
+void initState() {
+  super.initState();
+  _items = api.fetch();
+}
+
+// in build:
+FutureBuilder(
+  future: _items,
+  builder: _buildItems,
+)
+</pre>
+<h2>See</h2>
+<ul><li><a href="https://api.flutter.dev/flutter/widgets/FutureBuilder-class.html">Flutter API - FutureBuilder</a></li></ul>

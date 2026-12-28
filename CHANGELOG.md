@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.0.0
+
+First release of Sonar Flutter Plus, a fork of [sonar-flutter](https://github.com/insideapp-fr/sonar-flutter) 0.7.0.
+
+#### Breaking
+
+- The minimum SonarQube version is declared as Community Build 25.10 (plugin API 13.2). The original declares an API of 7.9, although it needs a newer server.
+- The default profile is "Flutter Plus" instead of `dartanalyzer`, which stays available.
+
+#### Enhancements
+
+- New `Flutter` rule repository: `undisposed_controller`, `set_state_after_await`, `async_source_created_in_builder`, `nested_shrink_wrap` and `large_build_method`.
+- New built-in profile "Flutter Plus", without lints that contradict each other.
+- `scripts/quality_gate.py` creates or updates a quality gate.
+- Shared `analysis_options.yaml`, Docker setup and example project.
+
+#### Bug Fixes
+
+- The tests pass on Windows when the temporary folder has a short (8.3) path.
+
+# Changelog of the original sonar-flutter
+
 ## 0.7.0
 
 #### Breaking

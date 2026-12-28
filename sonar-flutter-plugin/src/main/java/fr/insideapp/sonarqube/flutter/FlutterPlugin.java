@@ -21,11 +21,13 @@ import fr.insideapp.sonarqube.dart.lang.Dart;
 import fr.insideapp.sonarqube.dart.lang.DartSensor;
 import fr.insideapp.sonarqube.dart.lang.PubSpecSensor;
 import fr.insideapp.sonarqube.dart.lang.issues.DartProfile;
+import fr.insideapp.sonarqube.dart.lang.issues.FlutterPlusProfile;
 import fr.insideapp.sonarqube.dart.lang.issues.DartLanguageRulesDefinition;
 import fr.insideapp.sonarqube.dart.lang.issues.dartanalyzer.executable.AnalyzerExecutable;
 import fr.insideapp.sonarqube.dart.lang.issues.dartanalyzer.AnalyzerOutput;
 import fr.insideapp.sonarqube.dart.lang.issues.dartanalyzer.DartAnalyzerRulesDefinition;
 import fr.insideapp.sonarqube.dart.lang.issues.dartanalyzer.DartAnalyzerSensor;
+import fr.insideapp.sonarqube.dart.lang.issues.flutter.FlutterRulesDefinition;
 import fr.insideapp.sonarqube.dart.lang.issues.riverpod.RiverpodLintRulesDefinition;
 import fr.insideapp.sonarqube.dart.lang.issues.security.DartSecurityRulesDefinition;
 import fr.insideapp.sonarqube.dart.lang.issues.security.DartSecuritySensor;
@@ -54,7 +56,7 @@ public class FlutterPlugin implements Plugin {
     public void define(Context context) {
 
         // Language support
-        context.addExtensions(Dart.class, DartSensor.class, DartProfile.class);
+        context.addExtensions(Dart.class, DartSensor.class, DartProfile.class, FlutterPlusProfile.class);
 
         context.addExtension(
                 PropertyDefinition.builder(Dart.FILE_SUFFIXES_KEY)
@@ -81,6 +83,9 @@ public class FlutterPlugin implements Plugin {
 
         // Plugin-native language rules (cognitive complexity threshold, ...)
         context.addExtension(DartLanguageRulesDefinition.class);
+
+        // Flutter widget and state rules, run by the Dart sensor on its parse tree
+        context.addExtension(FlutterRulesDefinition.class);
 
         context.addExtension(
                 PropertyDefinition.builder(FLUTTER_TESTS_REPORT_PATH_KEY)

@@ -8,7 +8,7 @@ This is a set of ant helper command.
         <delete file="${env.SONARQUBE_HOME}/extensions/plugins/sonar-flutter"/>
         <copy todir="${env.SONARQUBE_HOME}/extensions/plugins">
             <fileset dir="target">
-                <include name="sonar-flutter-plugin-*.jar"/>
+                <include name="sonar-flutter-plus-plugin-*.jar"/>
             </fileset>
         </copy>
         <delete>

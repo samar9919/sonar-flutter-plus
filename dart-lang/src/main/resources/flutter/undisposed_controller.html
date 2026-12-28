@@ -1,0 +1,22 @@
+<p>A <code>State</code> that creates a controller or a focus node owns it, and must release it in <code>dispose()</code>. Otherwise its listeners, and for an animation controller its ticker, outlive the widget and leak memory.</p>
+<p>The rule looks at the fields of <code>State</code> and <code>ConsumerState</code> classes that the class itself creates. A controller received from the widget is not reported.</p>
+<h2>Noncompliant Code Example</h2>
+<pre>
+class _SearchState extends State&lt;Search&gt; {
+  final _query = TextEditingController(); // Noncompliant
+}
+</pre>
+<h2>Compliant Solution</h2>
+<pre>
+class _SearchState extends State&lt;Search&gt; {
+  final _query = TextEditingController();
+
+  @override
+  void dispose() {
+    _query.dispose();
+    super.dispose();
+  }
+}
+</pre>
+<h2>See</h2>
+<ul><li><a href="https://api.flutter.dev/flutter/widgets/State/dispose.html">Flutter API - State.dispose</a></li></ul>

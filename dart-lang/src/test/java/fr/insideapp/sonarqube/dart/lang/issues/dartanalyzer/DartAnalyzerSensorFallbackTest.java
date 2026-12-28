@@ -40,7 +40,7 @@ public class DartAnalyzerSensorFallbackTest {
     @Before
     public void prepare() throws IOException {
         final String contents = "import 'dart:core';\n\nmain() {\n  print('test');\n}";
-        final Path baseDir = Files.createTempDirectory("dartsensor");
+        final Path baseDir = Files.createTempDirectory("dartsensor").toRealPath();
         final Path source = baseDir.resolve("main.dart");
         Files.writeString(source, contents, StandardCharsets.UTF_8);
         context = SensorContextTester.create(baseDir);

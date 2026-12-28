@@ -1,0 +1,21 @@
+<p>A list with <code>shrinkWrap: true</code> inside another vertical scrollable has to lay out all its items to know its height. It loses lazy building, so long lists become slow and use more memory.</p>
+<h2>Noncompliant Code Example</h2>
+<pre>
+SingleChildScrollView(
+  child: Column(children: [
+    const Header(),
+    ListView.builder(shrinkWrap: true, itemBuilder: _item), // Noncompliant
+  ]),
+)
+</pre>
+<h2>Compliant Solution</h2>
+<pre>
+CustomScrollView(slivers: [
+  const SliverToBoxAdapter(child: Header()),
+  SliverList.builder(itemBuilder: _item),
+])
+</pre>
+<h2>Exceptions</h2>
+<p>Lists that scroll horizontally are ignored. For a short list with a fixed number of items the cost is small, and the issue can be accepted.</p>
+<h2>See</h2>
+<ul><li><a href="https://api.flutter.dev/flutter/widgets/ScrollView/shrinkWrap.html">Flutter API - ScrollView.shrinkWrap</a></li></ul>

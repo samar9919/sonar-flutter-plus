@@ -1,0 +1,43 @@
+# SonarQube with the plugin, and a PostgreSQL database.
+# Needs POSTGRES_PASSWORD, PLUGIN_URL and PLUGIN_SHA256 in a .env file next to this one.
+services:
+  sonarqube:
+    build:
+      context: .
+      args:
+        PLUGIN_URL: ${PLUGIN_URL:?Set PLUGIN_URL in .env}
+        PLUGIN_SHA256: ${PLUGIN_SHA256:?Set PLUGIN_SHA256 in .env}
+    ports:
+      - "127.0.0.1:9000:9000"
+    environment:
+      SONAR_JDBC_URL: jdbc:postgresql://db:5432/sonar
+      SONAR_JDBC_USERNAME: sonar
+      SONAR_JDBC_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    # Not extensions: a volume there would hide the plugin of a newer image
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_logs:/opt/sonarqube/logs
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: sonar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: sonar
+    volumes:
+      - postgresql_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sonar -d sonar"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  sonarqube_data:
+  sonarqube_logs:
+  postgresql_data:

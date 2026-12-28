@@ -34,6 +34,7 @@ import fr.insideapp.sonarqube.dart.lang.antlr.ParseTreeItemVisitor;
 import fr.insideapp.sonarqube.dart.lang.antlr.SourceLinesVisitor;
 import fr.insideapp.sonarqube.dart.lang.antlr.StructureMetricsVisitor;
 import fr.insideapp.sonarqube.dart.lang.antlr.SymbolTableVisitor;
+import fr.insideapp.sonarqube.dart.lang.issues.flutter.FlutterRulesReporter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -66,6 +67,8 @@ public class DartSensor implements Sensor {
                 .find(fr.insideapp.sonarqube.dart.lang.issues.DartLanguageRulesDefinition.COGNITIVE_COMPLEXITY_RULE);
         final int cognitiveThreshold = cognitiveThreshold(cognitiveRule);
 
+        final FlutterRulesReporter flutterRules = new FlutterRulesReporter(sensorContext);
+
         for (InputFile inf : sensorContext.fileSystem().inputFiles(dartAndMain)) {
 
             // Visit source files
@@ -80,6 +83,7 @@ public class DartSensor implements Sensor {
                 if (cognitiveRule != null) {
                     reportHighCognitiveComplexity(sensorContext, inf, antlrContext, cognitiveRule, cognitiveThreshold);
                 }
+                flutterRules.report(antlrContext);
             } catch (IOException e) {
                 LOGGER.warn("Unexpected error while analyzing file " + inf.filename(), e);
             }

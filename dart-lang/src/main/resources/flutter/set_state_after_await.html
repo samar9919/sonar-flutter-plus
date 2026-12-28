@@ -1,0 +1,18 @@
+<p>The user can leave a screen while an <code>await</code> is pending. Calling <code>setState()</code> on a state that is no longer in the tree throws an exception, so <code>mounted</code> must be checked after the <code>await</code>.</p>
+<h2>Noncompliant Code Example</h2>
+<pre>
+Future&lt;void&gt; _load() async {
+  final items = await api.fetch();
+  setState(() =&gt; _items = items); // Noncompliant
+}
+</pre>
+<h2>Compliant Solution</h2>
+<pre>
+Future&lt;void&gt; _load() async {
+  final items = await api.fetch();
+  if (!mounted) return;
+  setState(() =&gt; _items = items);
+}
+</pre>
+<h2>See</h2>
+<ul><li><a href="https://api.flutter.dev/flutter/widgets/State/setState.html">Flutter API - State.setState</a></li></ul>

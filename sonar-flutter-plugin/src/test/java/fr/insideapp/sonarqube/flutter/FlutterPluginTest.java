@@ -42,7 +42,7 @@ public class FlutterPluginTest {
         plugin.define(context);
 
         List<?> extensions = context.getExtensions();
-        assertThat(extensions).hasSize(19);
+        assertThat(extensions).hasSize(21);
 
 
     }

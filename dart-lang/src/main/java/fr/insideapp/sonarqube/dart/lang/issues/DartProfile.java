@@ -37,7 +37,6 @@ public class DartProfile implements BuiltInQualityProfilesDefinition {
     public void define(BuiltInQualityProfilesDefinition.Context context) {
 
         NewBuiltInQualityProfile profile = context.createBuiltInQualityProfile(DartAnalyzerRulesDefinition.REPOSITORY_KEY, Dart.KEY);
-        profile.setDefault(true);
         RepositoryRuleParser repositoryRuleParser = new RepositoryRuleParser();
 
         // Rules reported by the analyzer (built-in lints and analyzer plugins)

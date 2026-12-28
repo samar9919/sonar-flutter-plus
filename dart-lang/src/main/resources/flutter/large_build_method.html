@@ -1,0 +1,12 @@
+<p>A long <code>build</code> method is hard to read and to test. Splitting it into smaller widgets also lets Flutter rebuild only the part that changed.</p>
+<h2>Noncompliant Code Example</h2>
+<p>A <code>build</code> method with more lines than the <code>maxLines</code> parameter allows.</p>
+<h2>Compliant Solution</h2>
+<pre>
+@override
+Widget build(BuildContext context) {
+  return const Column(children: [ProfileHeader(), ProfileDetails(), ProfileActions()]);
+}
+</pre>
+<h2>See</h2>
+<ul><li><a href="https://docs.flutter.dev/perf/best-practices">Flutter - Performance best practices</a></li></ul>

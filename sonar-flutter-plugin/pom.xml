@@ -2,22 +2,22 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <parent>
-        <artifactId>sonar-flutter</artifactId>
-        <groupId>fr.insideapp.sonarqube</groupId>
-        <version>0.7.0</version>
+        <artifactId>sonar-flutter-plus</artifactId>
+        <groupId>io.github.samar9919</groupId>
+        <version>1.0.0-SNAPSHOT</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
-    <artifactId>sonar-flutter-plugin</artifactId>
+    <artifactId>sonar-flutter-plus-plugin</artifactId>
 
     <packaging>sonar-plugin</packaging>
 
     <dependencies>
 
         <dependency>
-            <groupId>fr.insideapp.sonarqube</groupId>
+            <groupId>io.github.samar9919</groupId>
             <artifactId>dart-lang</artifactId>
-            <version>0.7.0</version>
+            <version>1.0.0-SNAPSHOT</version>
         </dependency>
 
     </dependencies>
@@ -32,8 +32,11 @@
                 <version>1.23.0.740</version>
                 <extensions>true</extensions>
                 <configuration>
+                    <!-- The key of the original plugin: this one replaces it and keeps its issue history -->
+                    <pluginKey>flutter</pluginKey>
                     <pluginClass>fr.insideapp.sonarqube.flutter.FlutterPlugin</pluginClass>
-                    <pluginName>Flutter</pluginName>
+                    <pluginName>Flutter Plus</pluginName>
+                    <pluginUrl>https://github.com/samar9919/sonar-flutter-plus</pluginUrl>
                     <pluginApiMinVersion>${sonar.plugin.api.min.version}</pluginApiMinVersion>
                     <requireForLanguages>dart</requireForLanguages>
                 </configuration>

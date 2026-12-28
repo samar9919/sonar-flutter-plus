@@ -2,15 +2,15 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
     
-    <groupId>fr.insideapp.sonarqube</groupId>
-    <artifactId>sonar-flutter</artifactId>
-    <version>0.7.0</version>
+    <groupId>io.github.samar9919</groupId>
+    <artifactId>sonar-flutter-plus</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
 
     <packaging>pom</packaging>
 
-    <name>Flutter SonarQube Plugin</name>
+    <name>Sonar Flutter Plus</name>
     <description>Enables analysis of Dart and Flutter projects into SonarQube.</description>
-    <url>https://github.com/insideapp-fr/sonar-flutter/tree/develop</url>
+    <url>https://github.com/samar9919/sonar-flutter-plus</url>
 
     <modules>
         <module>sonar-flutter-plugin</module>
@@ -19,8 +19,8 @@
 
     <inceptionYear>2020</inceptionYear>
     <organization>
-        <name>inside|app</name>
-        <url>https://github.com/insideapp-fr</url>
+        <name>Sonar Flutter Plus contributors</name>
+        <url>https://github.com/samar9919/sonar-flutter-plus</url>
     </organization>
     <licenses>
         <license>
@@ -31,21 +31,21 @@
     </licenses>
 
     <issueManagement>
-        <url>https://github.com/insideapp-fr/sonar-flutter/issues</url>
+        <url>https://github.com/samar9919/sonar-flutter-plus/issues</url>
     </issueManagement>
 
     <developers>
         <developer>
             <id>zippy1978</id>
-            <name>Gilles Grousset</name>
+            <name>Gilles Grousset (author of the original sonar-flutter)</name>
             <organization>inside|app</organization>
         </developer>
     </developers>
 
     <scm>
-        <connection>scm:git:git@github.com:insideapp-fr/sonar-flutter.git</connection>
-        <developerConnection>scm:git:git@github.com:insideapp-fr/sonar-flutter.git</developerConnection>
-        <url>https://github.com/insideapp-fr/sonar-flutter</url>
+        <connection>scm:git:git@github.com:samar9919/sonar-flutter-plus.git</connection>
+        <developerConnection>scm:git:git@github.com:samar9919/sonar-flutter-plus.git</developerConnection>
+        <url>https://github.com/samar9919/sonar-flutter-plus</url>
       <tag>HEAD</tag>
     </scm>
 
@@ -58,8 +58,9 @@
         <jdk.min.version>17</jdk.min.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <sonar.plugin.api.version>13.11.0.4459</sonar.plugin.api.version>
-        <sonar.plugin.api.min.version>7.9.0</sonar.plugin.api.min.version>
+        <!-- The API of the oldest supported server, Community Build 25.10, so newer API cannot slip in -->
+        <sonar.plugin.api.version>13.2.0.3137</sonar.plugin.api.version>
+        <sonar.plugin.api.min.version>13.2.0</sonar.plugin.api.min.version>
 
         <assertj.version>3.27.7</assertj.version>
         <junit.version>4.13.1</junit.version>
@@ -238,7 +239,16 @@
                             </includes>
                             <excludes>
                                 <exclude>**/generated/**/*.java</exclude>
+                                <exclude>**/issues/flutter/*.java</exclude>
+                                <exclude>**/issues/FlutterPlus*.java</exclude>
                             </excludes>
+                        </licenseSet>
+                        <licenseSet>
+                            <header>license-header.txt</header>
+                            <includes>
+                                <include>**/issues/flutter/*.java</include>
+                                <include>**/issues/FlutterPlus*.java</include>
+                            </includes>
                         </licenseSet>
                     </licenseSets>
                     <properties>
